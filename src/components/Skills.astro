@@ -1,15 +1,3 @@
----
-const techPriorities = [
-  { layer: "Primary", tech: "C, C++, Python" },
-  { layer: "Embedded", tech: "ESP32, STM32, FreeRTOS, Arduino" },
-  { layer: "Edge", tech: "Linux, Raspberry Pi, Jetson" },
-  { layer: "Networking", tech: "TCP, UDP, MQTT, CAN, USMP" },
-  { layer: "Data & APIs", tech: "FastAPI, Flask, Django, PostgreSQL, Data Pipelines" },
-  { layer: "Infrastructure", tech: "AWS, Cloudflare, Docker, GitHub Actions" },
-  { layer: "Frontend", tech: "React, Next.js, Astro" },
-];
----
-
 <section
   id="skills"
   class="max-w-5xl mx-auto px-6 md:px-8 lg:px-0 py-16 md:py-24 border-t border-[var(--border-color)]"
@@ -103,27 +91,6 @@ const techPriorities = [
           <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Technology Priorities Table -->
-  <div class="mt-14 pt-10 border-t border-[var(--border-color)] motion-reveal">
-    <div class="flex items-center justify-between mb-6">
-      <h3 class="text-sm font-semibold text-primary">Technology Priorities</h3>
-      <span class="text-xs text-tertiary">Core stack by layer</span>
-    </div>
-
-    <div class="divide-y divide-[var(--border-color)] border-y border-[var(--border-color)]">
-      {techPriorities.map((row) => (
-        <div class="py-3 grid grid-cols-12 gap-4 text-xs sm:text-sm">
-          <div class="col-span-4 sm:col-span-3 font-medium text-primary">
-            {row.layer}
-          </div>
-          <div class="col-span-8 sm:col-span-9 text-secondary" translate="no">
-            {row.tech}
-          </div>
-        </div>
-      ))}
     </div>
   </div>
 </section>
