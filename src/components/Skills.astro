@@ -1,221 +1,129 @@
+---
+const techPriorities = [
+  { layer: "Primary", tech: "C, C++, Python" },
+  { layer: "Embedded", tech: "ESP32, STM32, FreeRTOS, Arduino" },
+  { layer: "Edge", tech: "Linux, Raspberry Pi, Jetson" },
+  { layer: "Networking", tech: "TCP, UDP, MQTT, CAN, USMP" },
+  { layer: "Data & APIs", tech: "FastAPI, Flask, Django, PostgreSQL, Data Pipelines" },
+  { layer: "Infrastructure", tech: "AWS, Cloudflare, Docker, GitHub Actions" },
+  { layer: "Frontend", tech: "React, Next.js, Astro" },
+];
+---
+
 <section
   id="skills"
-  class="max-w-6xl mx-auto px-6 md:px-8 lg:px-0 py-20 reveal-up"
+  class="max-w-5xl mx-auto px-6 md:px-8 lg:px-0 py-16 md:py-24 border-t border-[var(--border-color)]"
 >
-  <div class="mb-12">
-    <h2 class="text-3xl font-bold text-primary mb-4">Skills & Technologies</h2>
-    <p class="text-secondary leading-relaxed text-sm max-w-2xl">
-      A versatile toolkit spanning web development, embedded systems, and cloud
-      technologies. I believe in using the right tool for the job and staying
-      adaptable to new tech.
-    </p>
+  <div class="grid md:grid-cols-12 gap-10 md:gap-12 items-start">
+    <!-- Left Column: Intro + CTA -->
+    <div class="md:col-span-4 space-y-5 motion-reveal">
+      <span class="section-pill">Capabilities</span>
+      <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-primary leading-snug">
+        From firmware and edge nodes to cloud APIs and web apps.
+      </h2>
+      <p class="text-xs text-tertiary leading-relaxed">
+        Focused on deterministic embedded systems, edge processing, and
+        production web infrastructure.
+      </p>
+      <div class="pt-1">
+        <a
+          href="#projects"
+          class="inline-flex items-center px-5 py-2 rounded-full text-xs btn-primary"
+        >
+          Explore Work
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column: 2x2 Grid with 1 Featured Dark Card -->
+    <div class="md:col-span-8 grid sm:grid-cols-2 gap-4">
+      <!-- Featured Dark Card -->
+      <div class="p-6 rounded-2xl surface-dark relative overflow-hidden flex flex-col justify-between min-h-[185px] motion-reveal">
+        <svg
+          viewBox="0 0 180 120"
+          class="absolute -right-6 -top-6 w-40 h-40 opacity-20 pointer-events-none"
+          aria-hidden="true"
+        >
+          <g class="orbit-spin">
+            <circle cx="90" cy="60" r="46" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="4 6" />
+          </g>
+          <circle cx="90" cy="60" r="24" fill="none" stroke="#737373" stroke-width="1" />
+        </svg>
+        <div class="relative z-10">
+          <h3 class="text-base font-semibold text-white mb-2">Embedded &amp; Edge</h3>
+          <p class="text-xs text-neutral-400 leading-relaxed">
+            ESP32, STM32, FreeRTOS, Arduino, Raspberry Pi, NVIDIA Jetson, and
+            embedded Linux.
+          </p>
+        </div>
+        <div class="relative z-10 flex items-center justify-between pt-6 text-xs text-neutral-400">
+          <span>Acquisition &amp; Compute</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl surface surface-interactive flex flex-col justify-between min-h-[185px] motion-reveal">
+        <div>
+          <h3 class="text-base font-semibold text-primary mb-2">Networking &amp; Protocols</h3>
+          <p class="text-xs text-tertiary leading-relaxed">
+            TCP, UDP, MQTT, CAN bus, and custom lightweight cryptographic
+            protocols like USMP.
+          </p>
+        </div>
+        <div class="flex items-center justify-between pt-6 text-xs text-tertiary">
+          <span>Transport</span>
+          <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl surface surface-interactive flex flex-col justify-between min-h-[185px] motion-reveal">
+        <div>
+          <h3 class="text-base font-semibold text-primary mb-2">Cloud, Data &amp; APIs</h3>
+          <p class="text-xs text-tertiary leading-relaxed">
+            FastAPI, Flask, Django, PostgreSQL, data pipelines, AWS, Cloudflare,
+            Docker, and GitHub Actions.
+          </p>
+        </div>
+        <div class="flex items-center justify-between pt-6 text-xs text-tertiary">
+          <span>Backend &amp; Infra</span>
+          <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl surface surface-interactive flex flex-col justify-between min-h-[185px] motion-reveal">
+        <div>
+          <h3 class="text-base font-semibold text-primary mb-2">Web Applications</h3>
+          <p class="text-xs text-tertiary leading-relaxed">
+            React, Next.js, Astro, and Tailwind CSS for analytics dashboards and
+            product interfaces.
+          </p>
+        </div>
+        <div class="flex items-center justify-between pt-6 text-xs text-tertiary">
+          <span>User Products</span>
+          <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-    <!-- Frontend Development -->
-    <div class="p-6 rounded-2xl glass card-tilt reveal-up delay-100">
-      <div class="flex items-center gap-3 mb-4">
-        <div
-          class="skill-icon w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary"
-        >
-          <i class="fa-solid fa-palette" aria-hidden="true"></i>
-        </div>
-        <div>
-          <h3 class="text-lg font-semibold text-primary">Frontend</h3>
-          <p class="text-xs text-tertiary">User Interface & Experience</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >JavaScript</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >React</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Next.js</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >HTML/CSS</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Tailwind CSS</span
-        >
-      </div>
+  <!-- Technology Priorities Table -->
+  <div class="mt-14 pt-10 border-t border-[var(--border-color)] motion-reveal">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="text-sm font-semibold text-primary">Technology Priorities</h3>
+      <span class="text-xs text-tertiary">Core stack by layer</span>
     </div>
 
-    <!-- Backend Development -->
-    <div class="p-6 rounded-2xl glass card-tilt reveal-up delay-200">
-      <div class="flex items-center gap-3 mb-4">
-        <div
-          class="skill-icon w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary"
-        >
-          <i class="fa-solid fa-server" aria-hidden="true"></i>
+    <div class="divide-y divide-[var(--border-color)] border-y border-[var(--border-color)]">
+      {techPriorities.map((row) => (
+        <div class="py-3 grid grid-cols-12 gap-4 text-xs sm:text-sm">
+          <div class="col-span-4 sm:col-span-3 font-medium text-primary">
+            {row.layer}
+          </div>
+          <div class="col-span-8 sm:col-span-9 text-secondary" translate="no">
+            {row.tech}
+          </div>
         </div>
-        <div>
-          <h3 class="text-lg font-semibold text-primary">Backend</h3>
-          <p class="text-xs text-tertiary">Server & Database</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >FastAPI</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Flask</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Django</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >PostgreSQL</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >MongoDB</span
-        >
-      </div>
-    </div>
-
-    <!-- Hardware & IoT -->
-    <div class="p-6 rounded-2xl glass card-tilt reveal-up delay-300">
-      <div class="flex items-center gap-3 mb-4">
-        <div
-          class="skill-icon w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary"
-        >
-          <i class="fa-solid fa-microchip" aria-hidden="true"></i>
-        </div>
-        <div>
-          <h3 class="text-lg font-semibold text-primary">Hardware</h3>
-          <p class="text-xs text-tertiary">Embedded & IoT</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Arduino</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >ESP32</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Raspberry Pi</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >C/C++</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Sensors</span
-        >
-      </div>
-    </div>
-
-    <!-- Tools & DevOps -->
-    <div class="p-6 rounded-2xl glass card-tilt reveal-up delay-400">
-      <div class="flex items-center gap-3 mb-4">
-        <div
-          class="skill-icon w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary"
-        >
-          <i class="fa-solid fa-tools" aria-hidden="true"></i>
-        </div>
-        <div>
-          <h3 class="text-lg font-semibold text-primary">DevOps</h3>
-          <p class="text-xs text-tertiary">Tools & Deployment</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Git</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Docker</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Linux</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >CI/CD</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Nginx</span
-        >
-      </div>
-    </div>
-
-    <!-- Design & Tools -->
-    <div class="p-6 rounded-2xl glass card-tilt reveal-up delay-500">
-      <div class="flex items-center gap-3 mb-4">
-        <div
-          class="skill-icon w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary"
-        >
-          <i class="fa-solid fa-paintbrush" aria-hidden="true"></i>
-        </div>
-        <div>
-          <h3 class="text-lg font-semibold text-primary">Design</h3>
-          <p class="text-xs text-tertiary">UI/UX & Graphics</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Figma</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >UX Research</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Prototyping</span
-        >
-      </div>
-    </div>
-
-    <!-- Emerging Tech -->
-    <div class="p-6 rounded-2xl glass card-tilt reveal-up delay-100">
-      <div class="flex items-center gap-3 mb-4">
-        <div
-          class="skill-icon w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-primary"
-        >
-          <i class="fa-solid fa-rocket" aria-hidden="true"></i>
-        </div>
-        <div>
-          <h3 class="text-lg font-semibold text-primary">Emerging</h3>
-          <p class="text-xs text-tertiary">Future Technologies</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Computer Vision</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >Satellite Tech</span
-        >
-        <span
-          class="px-3 py-1 rounded-full bg-white/10 text-primary text-xs font-medium"
-          >AI/ML</span
-        >
-      </div>
+      ))}
     </div>
   </div>
 </section>

@@ -1,178 +1,74 @@
-<section
-  id="home"
-  class="max-w-6xl mx-auto px-6 md:px-8 lg:px-0 min-h-[75vh] flex items-center"
->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full">
-    <!-- Left: Intro -->
-    <div class="space-y-8 reveal-up">
-      <div class="text-lg text-neon2 font-medium tracking-wide">Hello, I'm</div>
-      <h1
-        class="text-4xl md:text-6xl font-extrabold leading-tight font-monoHead"
-      >
-        <span translate="no">winterx64</span>
-        <span
-          class="block text-base md:text-xl font-semibold text-gray-400 mt-2"
-        >
-          Akhil B Xavier
-        </span>
-      </h1>
+---
+const marqueeItems = [
+  "C / C++",
+  "Python",
+  "ESP32",
+  "STM32",
+  "FreeRTOS",
+  "Raspberry Pi",
+  "Jetson",
+  "USMP",
+  "MQTT",
+  "FastAPI",
+  "AWS",
+  "Cloudflare",
+  "Next.js",
+  "Astro",
+];
+---
 
-      <div class="flex items-center gap-3 text-xl md:text-2xl">
-        <div id="type-roles" class="font-medium text-primary">
-          Backend Developer
-        </div>
-      </div>
-
-      <p class="text-secondary max-w-xl text-sm md:text-base leading-relaxed">
-        I design and build web apps and IoT systems, from experimental embedded
-        builds to polished web products. I ship pragmatic solutions and love
-        turning ideas into working prototypes.
-      </p>
-
-      <div class="flex items-center gap-4 mt-8 reveal-up delay-200">
-        <a
-          href="#projects"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-primary"
-        >
-          View My Work
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
-        <a
-          href="#contact"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-secondary"
-        >
-          Get in Touch
-        </a>
-      </div>
-
-      <div class="flex items-center gap-6 text-sm pt-4 reveal-up delay-300">
-        <a
-          href="https://github.com/winterx64"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-2 text-secondary hover:text-primary transition-colors"
-        >
-          <i class="fa-brands fa-github text-base" aria-hidden="true"></i>
-          <span translate="no">github.com/winterx64</span>
-        </a>
-        <a
-          href="https://linkedin.com/in/winterx64"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-2 text-secondary hover:text-primary transition-colors"
-        >
-          <i class="fa-brands fa-linkedin text-base" aria-hidden="true"></i>
-          <span>LinkedIn</span>
-        </a>
+<section id="home" class="pt-10 pb-12 md:pt-14 md:pb-16">
+  <div class="max-w-5xl mx-auto px-6 md:px-8 lg:px-0">
+    <!-- Top-right Portrait -->
+    <div class="flex justify-end mb-10 md:mb-14 hero-enter">
+      <div class="w-40 h-44 md:w-52 md:h-56 rounded-2xl overflow-hidden border border-[var(--border-color)] bg-[var(--bg-surface)]">
+        <img
+          src="/assets/winter1x1.jpg"
+          alt="Akhil B Xavier (winterx64)"
+          width="208"
+          height="224"
+          fetchpriority="high"
+          class="w-full h-full object-cover"
+        />
       </div>
     </div>
 
-    <!-- Right: Profile Card -->
-    <div class="relative reveal-up delay-100">
-      <div class="card-tilt p-8 rounded-2xl glass">
-        <div class="flex items-center gap-4 mb-6">
-          <div
-            class="w-20 h-20 rounded-xl bg-gradient-to-br from-neon to-neon2 flex items-center justify-center text-black font-bold text-xl"
-          >
-            <img
-              src="/assets/winter1x1.jpg"
-              alt="Akhil B Xavier (winterx64) - Full Stack Developer and Hardware Maker"
-              width="80"
-              height="80"
-              fetchpriority="high"
-              class="w-full h-full rounded-xl object-cover"
-            />
-          </div>
-          <div>
-            <h2 class="font-semibold text-base text-primary">Akhil B Xavier</h2>
-            <p class="text-xs text-tertiary">
-              Backend Dev · Embedded Systems · Design
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4 mb-6">
-          <div class="p-4 rounded-xl bg-white/5">
-            <div class="text-xs text-tertiary mb-1">Experience</div>
-            <div class="font-bold text-xl text-primary tabular-nums">3+ yrs</div>
-          </div>
-          <div class="p-4 rounded-xl bg-white/5">
-            <div class="text-xs text-tertiary mb-1">Projects</div>
-            <div class="font-bold text-xl text-primary tabular-nums">12+</div>
-          </div>
-          <div class="p-4 rounded-xl bg-white/5">
-            <div class="text-xs text-tertiary mb-1">Certs</div>
-            <div class="font-bold text-xl text-primary tabular-nums">4</div>
-          </div>
-          <div class="p-4 rounded-xl bg-white/5">
-            <div class="text-xs text-tertiary mb-1">Open Source</div>
-            <div class="font-bold text-xl text-primary tabular-nums">6 repos</div>
-          </div>
-        </div>
-
-        <div>
-          <div class="text-sm text-tertiary mb-3">Quick Links</div>
-          <div class="flex gap-3">
-            <a
-              href="https://dropanote.onrender.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              translate="no"
-              class="px-4 py-2 rounded-lg bg-white/10 text-primary text-sm hover:bg-white/15 transition-colors"
-            >
-              DropaNote
-            </a>
-            <a
-              href="https://marketplace.visualstudio.com/items?itemName=winterx64.winteriscoding"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-4 py-2 rounded-lg bg-white/10 text-primary text-sm hover:bg-white/15 transition-colors"
-            >
-              VSCode Theme
-            </a>
-          </div>
-        </div>
+    <!-- Oversized 2-line Display Title + Right Bio -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="hero-enter hero-enter-delay-1">
+        <h1
+          class="text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-normal tracking-[-0.04em] leading-[0.95] text-primary"
+        >
+          Edge Systems<br />Engineer
+        </h1>
+        <p class="text-xs md:text-sm text-tertiary mt-4">
+          Embedded Systems · Edge Computing · Hardware-to-Cloud Engineering
+        </p>
       </div>
 
-      <div
-        aria-hidden="true"
-        class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-gradient-to-br from-neon/20 to-neon2/10 blur-3xl"
-      >
+      <div class="max-w-[290px] space-y-2 md:text-right hero-enter hero-enter-delay-2">
+        <p class="text-sm font-medium text-primary">Akhil B Xavier</p>
+        <p class="text-xs text-tertiary leading-relaxed">
+          I design and build connected systems that bridge hardware and
+          software, from embedded devices and edge processing to cloud
+          infrastructure and complete user-facing products.
+        </p>
       </div>
     </div>
   </div>
+
+  <!-- Infinite Marquee Strip -->
+  <div class="mt-12 md:mt-16 border-y border-[var(--border-color)] py-4 overflow-hidden marquee-wrapper hero-enter hero-enter-delay-3">
+    <div class="marquee-track">
+      {[...marqueeItems, ...marqueeItems].map((item, idx) => (
+        <span
+          aria-hidden={idx >= marqueeItems.length ? "true" : undefined}
+          translate="no"
+          class="px-5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] text-xs font-medium text-secondary whitespace-nowrap"
+        >
+          {item}
+        </span>
+      ))}
+    </div>
+  </div>
 </section>
-
-<script>
-  // Role rotation animation
-  const roles = [
-    "Backend Developer",
-    "Hardware Enthusiast",
-    "IoT Innovator",
-    "Open Source Contributor",
-    "UI/UX Designer",
-  ];
-
-  let roleIndex = 0;
-  const roleElement = document.getElementById("type-roles");
-
-  function rotateRole() {
-    if (!roleElement) return;
-    roleElement.style.opacity = "0";
-    roleElement.style.transform = "translateY(10px)";
-
-    setTimeout(() => {
-      roleIndex = (roleIndex + 1) % roles.length;
-      roleElement.textContent = roles[roleIndex];
-      roleElement.style.opacity = "1";
-      roleElement.style.transform = "translateY(0)";
-    }, 150);
-  }
-
-  if (roleElement && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    // Add transition styles
-    roleElement.style.transition = "opacity 0.3s ease, transform 0.3s ease";
-    // Start rotation
-    setInterval(rotateRole, 3000);
-  }
-</script>

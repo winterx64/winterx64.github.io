@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = "winterx64 - maker · dev · hardware",
-  description = "Akhil B Xavier (winterx64) — Full Stack Developer & Hardware Enthusiast. IoT, web, and embedded systems.",
+  title = "winterx64 — Edge Systems Engineer",
+  description = "Akhil B Xavier (winterx64) — Edge Systems Engineer. Embedded Systems, Edge Computing, and Hardware-to-Cloud Engineering.",
   image = "/assets/winter1x1.jpg",
 } = Astro.props;
 
@@ -23,7 +23,7 @@ const personSchema = {
   "alternateName": "winterx64",
   "url": "https://winterx64.github.io",
   "image": new URL("/assets/winter1x1.jpg", Astro.site ?? "https://winterx64.github.io").toString(),
-  "jobTitle": "Full Stack Developer & Hardware Enthusiast",
+  "jobTitle": "Edge Systems Engineer",
   "description": description,
   "sameAs": [
     "https://github.com/winterx64",
@@ -60,10 +60,10 @@ const websiteSchema = {
     <meta name="author" content="Akhil B Xavier" />
     <meta
       name="keywords"
-      content="winterx64, Akhil B Xavier, Full Stack Developer, Hardware Enthusiast, Embedded Systems, IoT, USMP, DropaNote, Portfolio"
+      content="winterx64, Akhil B Xavier, Edge Systems Engineer, Embedded Systems, Edge Computing, Hardware-to-Cloud, ESP32, STM32, Jetson, USMP, DropaNote"
     />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#05060a" />
+    <meta name="theme-color" content="#ffffff" />
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
@@ -91,7 +91,7 @@ const websiteSchema = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
       rel="stylesheet"
     />
     <link
@@ -104,10 +104,7 @@ const websiteSchema = {
     <script is:inline>
       (function () {
         const savedTheme = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
-        const isDark = savedTheme === "dark" || (!savedTheme && prefersDark);
+        const isDark = savedTheme === "dark";
         if (isDark) {
           document.documentElement.classList.add("dark");
         } else {
@@ -115,37 +112,22 @@ const websiteSchema = {
         }
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) {
-          themeMeta.setAttribute("content", isDark ? "#05060a" : "#f8fafc");
+          themeMeta.setAttribute("content", isDark ? "#0d0d0f" : "#ffffff");
         }
       })();
     </script>
   </head>
   <body
-    class="antialiased relative min-h-screen selection:bg-neon/30 selection:text-white"
+    class="antialiased relative min-h-screen selection:bg-sky-500/25 selection:text-primary"
   >
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-neon focus:text-black focus:font-semibold"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-sky-400 focus:text-slate-950 focus:font-semibold"
     >
       Skip to main content
     </a>
-    <!-- Enhanced particles background -->
-    <div id="particles" aria-hidden="true">
-      <svg
-        class="w-full h-full"
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="particleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#00f7ff" stop-opacity="0.03"></stop>
-            <stop offset="50%" stop-color="#a855f7" stop-opacity="0.02"></stop>
-            <stop offset="100%" stop-color="#00f7ff" stop-opacity="0.01"></stop>
-          </linearGradient>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#particleGrad)"></rect>
-      </svg>
-    </div>
+
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
     <slot />
 
@@ -154,95 +136,90 @@ const websiteSchema = {
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
-      // Add subtle parallax effect to hero background
-      if (!prefersReducedMotion) {
+      // Scroll progress hairline (compositor-only scaleX)
+      const progressBar = document.getElementById("scrollProgress");
+      if (progressBar && !prefersReducedMotion) {
+        let ticking = false;
+        const updateProgress = () => {
+          const maxScroll =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
+          progressBar.style.transform = `scaleX(${ratio})`;
+          ticking = false;
+        };
+
         window.addEventListener(
           "scroll",
           () => {
-            const scrolled = window.scrollY;
-            const particles = document.getElementById("particles");
-            if (particles && scrolled < window.innerHeight) {
-              particles.style.transform = `translateY(${scrolled * 0.5}px)`;
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateProgress);
             }
           },
           { passive: true },
         );
       }
 
-      // Smooth reveal animation for elements
-      if (prefersReducedMotion) {
-        document.querySelectorAll(".reveal-up").forEach((el) => {
-          el.classList.add("active");
-        });
-      } else {
-        const observerOptions = {
-          threshold: 0.1,
-          rootMargin: "0px 0px -50px 0px",
+      // Single-shot section/card reveal + count-up numbers
+      const revealEls = document.querySelectorAll(".motion-reveal");
+      const countEls = document.querySelectorAll<HTMLElement>("[data-count-to]");
+
+      function animateCount(el: HTMLElement) {
+        const target = Number(el.dataset.countTo || "0");
+        const suffix = el.dataset.countSuffix || "";
+        const prefix = el.dataset.countPrefix || "";
+        if (prefersReducedMotion || Number.isNaN(target)) {
+          el.textContent = `${prefix}${target}${suffix}`;
+          return;
+        }
+        const duration = 900;
+        const start = performance.now();
+        const step = (now: number) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(target * eased);
+          el.textContent = `${prefix}${current}${suffix}`;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
         };
-
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("active");
-            }
-          });
-        }, observerOptions);
-
-        document.querySelectorAll(".reveal-up").forEach((el) => {
-          observer.observe(el);
-        });
+        requestAnimationFrame(step);
       }
 
-      // Desktop card tilt & spotlight effect
-      function initCardTilt() {
-        if (prefersReducedMotion || window.innerWidth <= 768) return;
+      if (prefersReducedMotion) {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+        countEls.forEach((el) => animateCount(el));
+      } else {
+        if (revealEls.length > 0) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
+          );
+          revealEls.forEach((el) => observer.observe(el));
+        }
 
-        document.querySelectorAll(".card-tilt").forEach((element) => {
-          const card = element as HTMLElement;
-          if (card.dataset.tiltInit === "true") return;
-          card.dataset.tiltInit = "true";
-
-          card.addEventListener("mousemove", (e: MouseEvent) => {
-            const rect = card.getBoundingClientRect();
-
-            // Spotlight coordinates
-            const mouseX = e.clientX - rect.left;
-            const mouseY = e.clientY - rect.top;
-            card.style.setProperty("--mouse-x", `${mouseX}px`);
-            card.style.setProperty("--mouse-y", `${mouseY}px`);
-
-            // Tilt calculations
-            const x = mouseX / rect.width - 0.5;
-            const y = mouseY / rect.height - 0.5;
-
-            const rotateY = x * 8;
-            const rotateX = -y * 8;
-
-            card.style.transform = `
-              perspective(1000px)
-              translateZ(0)
-              rotateX(${rotateX}deg)
-              rotateY(${rotateY}deg)
-              translateY(-4px)
-            `;
-          });
-
-          card.addEventListener("mouseleave", () => {
-            card.style.transform = "";
-            card.style.setProperty("--mouse-x", `-1000px`);
-          });
-        });
+        if (countEls.length > 0) {
+          const countObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  animateCount(entry.target as HTMLElement);
+                  countObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.4 },
+          );
+          countEls.forEach((el) => countObserver.observe(el));
+        }
       }
-      initCardTilt();
-
-      // Reinitialize on window resize
-      let resizeTimeout: number;
-      window.addEventListener("resize", () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = window.setTimeout(() => {
-          initCardTilt();
-        }, 150);
-      });
     </script>
   </body>
 </html>
