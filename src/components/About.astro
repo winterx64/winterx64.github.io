@@ -71,7 +71,7 @@ const pipelineStages = [
           data-stage-index={idx}
           aria-pressed={idx === 0 ? "true" : "false"}
           class:list={[
-            "pipeline-step w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-start justify-between gap-4",
+            "pipeline-step w-full text-left p-4 rounded-xl border transition-[background-color,border-color] duration-200 flex items-start justify-between gap-4",
             idx === 0
               ? "bg-[var(--bg-surface)] border-[var(--text-tertiary)]"
               : "bg-transparent border-[var(--border-color)] hover:bg-[var(--bg-surface)]",
@@ -101,13 +101,21 @@ const pipelineStages = [
 
     <!-- Right: Active Stage Inspector + Metrics -->
     <div class="md:col-span-5 space-y-8 motion-reveal">
-      <div class="p-6 rounded-2xl surface min-h-[210px] flex flex-col justify-between">
+      <div id="stageInspector" aria-live="off" class="p-6 rounded-2xl surface min-h-[210px] flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-3">
             <span id="stageNum" class="font-monoHead text-xs text-tertiary tabular-nums">
               LAYER 01
             </span>
-            <span class="text-[11px] text-tertiary">Click any layer</span>
+            <button
+              id="pipelineToggle"
+              type="button"
+              aria-label="Pause layer cycling"
+              aria-pressed="false"
+              class="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-tertiary hover:text-primary border border-[var(--border-color)] bg-[var(--bg-primary)] transition-colors"
+            >
+              Pause
+            </button>
           </div>
           <h3 id="stageTitle" class="text-lg font-semibold text-primary">
             {pipelineStages[0].title}
@@ -163,6 +171,8 @@ const pipelineStages = [
 <script define:vars={{ pipelineStages }}>
   const explorer = document.getElementById("pipelineExplorer");
   const buttons = explorer?.querySelectorAll(".pipeline-step");
+  const stageInspector = document.getElementById("stageInspector");
+  const pipelineToggle = document.getElementById("pipelineToggle");
   const stageNum = document.getElementById("stageNum");
   const stageTitle = document.getElementById("stageTitle");
   const stageDetail = document.getElementById("stageDetail");
@@ -170,7 +180,22 @@ const pipelineStages = [
 
   if (buttons && buttons.length > 0) {
     let activeIdx = 0;
-    let userInteracted = false;
+    let isPaused = false;
+
+    function setPaused(paused) {
+      isPaused = paused;
+      if (stageInspector) {
+        stageInspector.setAttribute("aria-live", paused ? "polite" : "off");
+      }
+      if (pipelineToggle) {
+        pipelineToggle.setAttribute("aria-pressed", paused ? "true" : "false");
+        pipelineToggle.setAttribute(
+          "aria-label",
+          paused ? "Resume layer cycling" : "Pause layer cycling",
+        );
+        pipelineToggle.textContent = paused ? "Play" : "Pause";
+      }
+    }
 
     function selectStage(index) {
       activeIdx = index;
@@ -207,18 +232,26 @@ const pipelineStages = [
 
     buttons.forEach((btn, idx) => {
       btn.addEventListener("click", () => {
-        userInteracted = true;
+        setPaused(true);
         selectStage(idx);
       });
     });
+
+    if (pipelineToggle) {
+      pipelineToggle.addEventListener("click", () => {
+        setPaused(!isPaused);
+      });
+    }
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (!prefersReducedMotion) {
+    if (prefersReducedMotion) {
+      setPaused(true);
+    } else {
       setInterval(() => {
-        if (!userInteracted) {
+        if (!isPaused) {
           selectStage((activeIdx + 1) % pipelineStages.length);
         }
       }, 3200);

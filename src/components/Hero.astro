@@ -55,7 +55,7 @@ const marqueeLoopSet = [...marqueeItems, ...marqueeItems, ...marqueeItems];
   </div>
 
   <!-- Infinite Marquee Strip -->
-  <div class="mt-12 md:mt-16 border-y border-[var(--border-color)] py-4 overflow-hidden marquee-wrapper hero-enter hero-enter-delay-3">
+  <div id="heroMarquee" class="mt-12 md:mt-16 border-y border-[var(--border-color)] py-4 overflow-hidden marquee-wrapper hero-enter hero-enter-delay-3 relative">
     <div class="marquee-track">
       <div class="marquee-group">
         {marqueeLoopSet.map((item, idx) => (
@@ -79,5 +79,31 @@ const marqueeLoopSet = [...marqueeItems, ...marqueeItems, ...marqueeItems];
         ))}
       </div>
     </div>
+    <button
+      id="marqueeToggle"
+      type="button"
+      aria-label="Pause scrolling stack"
+      aria-pressed="false"
+      class="absolute right-3 top-1/2 -translate-y-1/2 z-10 px-2.5 py-1 rounded-full text-[11px] font-medium text-secondary hover:text-primary bg-[var(--bg-primary)] border border-[var(--border-color)] transition-colors"
+    >
+      Pause
+    </button>
   </div>
 </section>
+
+<script>
+  const marqueeEl = document.getElementById("heroMarquee");
+  const marqueeBtn = document.getElementById("marqueeToggle");
+
+  if (marqueeEl && marqueeBtn) {
+    marqueeBtn.addEventListener("click", () => {
+      const paused = marqueeEl.classList.toggle("motion-paused");
+      marqueeBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+      marqueeBtn.setAttribute(
+        "aria-label",
+        paused ? "Resume scrolling stack" : "Pause scrolling stack",
+      );
+      marqueeBtn.textContent = paused ? "Play" : "Pause";
+    });
+  }
+</script>

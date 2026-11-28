@@ -102,7 +102,7 @@ button:focus-visible {
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
 }
 
-.surface-dark:hover {
+.surface-dark.surface-interactive:hover {
   border-color: #404040;
   transform: translateY(-2px);
 }
@@ -223,7 +223,8 @@ button:focus-visible {
   padding-right: 0.75rem;
 }
 
-.marquee-wrapper:hover .marquee-track {
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper.motion-paused .marquee-track {
   animation-play-state: paused;
 }
 
