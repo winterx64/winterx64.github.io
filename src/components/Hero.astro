@@ -9,7 +9,7 @@
       <h1
         class="text-4xl md:text-6xl font-extrabold leading-tight font-monoHead"
       >
-        winterx64
+        <span translate="no">winterx64</span>
         <span
           class="block text-base md:text-xl font-semibold text-gray-400 mt-2"
         >
@@ -23,7 +23,7 @@
         </div>
       </div>
 
-      <p class="text-secondary max-w-xl text-lg leading-relaxed text-sm">
+      <p class="text-secondary max-w-xl text-sm md:text-base leading-relaxed">
         I design and build web apps and IoT systems, from experimental embedded
         builds to polished web products. I ship pragmatic solutions and love
         turning ideas into working prototypes.
@@ -35,13 +35,13 @@
           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-primary"
         >
           View My Work
-          <i class="fa-solid fa-arrow-right"></i>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
         <a
           href="#contact"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-secondary"
         >
-          Download Resume
+          Get in Touch
         </a>
       </div>
 
@@ -49,18 +49,20 @@
         <a
           href="https://github.com/winterx64"
           target="_blank"
+          rel="noopener noreferrer"
           class="flex items-center gap-2 text-secondary hover:text-primary transition-colors"
         >
-          <i class="fa-brands fa-github text-base"></i>
-          <span>github.com/winterx64</span>
+          <i class="fa-brands fa-github text-base" aria-hidden="true"></i>
+          <span translate="no">github.com/winterx64</span>
         </a>
         <a
           href="https://linkedin.com/in/winterx64"
           target="_blank"
+          rel="noopener noreferrer"
           class="flex items-center gap-2 text-secondary hover:text-primary transition-colors"
         >
-          <i class="fa-brands fa-linkedin text-base"></i>
-          <span>linkedin</span>
+          <i class="fa-brands fa-linkedin text-base" aria-hidden="true"></i>
+          <span>LinkedIn</span>
         </a>
       </div>
     </div>
@@ -75,6 +77,9 @@
             <img
               src="/assets/winter1x1.jpg"
               alt="Akhil B Xavier (winterx64) - Full Stack Developer and Hardware Maker"
+              width="80"
+              height="80"
+              fetchpriority="high"
               class="w-full h-full rounded-xl object-cover"
             />
           </div>
@@ -89,19 +94,19 @@
         <div class="grid grid-cols-2 gap-4 mb-6">
           <div class="p-4 rounded-xl bg-white/5">
             <div class="text-xs text-tertiary mb-1">Experience</div>
-            <div class="font-bold text-xl text-primary">3+ yrs</div>
+            <div class="font-bold text-xl text-primary tabular-nums">3+ yrs</div>
           </div>
           <div class="p-4 rounded-xl bg-white/5">
             <div class="text-xs text-tertiary mb-1">Projects</div>
-            <div class="font-bold text-xl text-primary">12+</div>
+            <div class="font-bold text-xl text-primary tabular-nums">12+</div>
           </div>
           <div class="p-4 rounded-xl bg-white/5">
             <div class="text-xs text-tertiary mb-1">Certs</div>
-            <div class="font-bold text-xl text-primary">4</div>
+            <div class="font-bold text-xl text-primary tabular-nums">4</div>
           </div>
           <div class="p-4 rounded-xl bg-white/5">
             <div class="text-xs text-tertiary mb-1">Open Source</div>
-            <div class="font-bold text-xl text-primary">6 repos</div>
+            <div class="font-bold text-xl text-primary tabular-nums">6 repos</div>
           </div>
         </div>
 
@@ -111,6 +116,8 @@
             <a
               href="https://dropanote.onrender.com/"
               target="_blank"
+              rel="noopener noreferrer"
+              translate="no"
               class="px-4 py-2 rounded-lg bg-white/10 text-primary text-sm hover:bg-white/15 transition-colors"
             >
               DropaNote
@@ -118,6 +125,7 @@
             <a
               href="https://marketplace.visualstudio.com/items?itemName=winterx64.winteriscoding"
               target="_blank"
+              rel="noopener noreferrer"
               class="px-4 py-2 rounded-lg bg-white/10 text-primary text-sm hover:bg-white/15 transition-colors"
             >
               VSCode Theme
@@ -127,6 +135,7 @@
       </div>
 
       <div
+        aria-hidden="true"
         class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-gradient-to-br from-neon/20 to-neon2/10 blur-3xl"
       >
       </div>
@@ -160,7 +169,7 @@
     }, 150);
   }
 
-  if (roleElement) {
+  if (roleElement && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     // Add transition styles
     roleElement.style.transition = "opacity 0.3s ease, transform 0.3s ease";
     // Start rotation

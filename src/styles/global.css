@@ -11,6 +11,7 @@
 
 /* Root variables for consistent theming */
 :root {
+  color-scheme: light;
   --bg-primary: #f8fafc;
   --bg-secondary: #ffffff;
   --text-primary: #0f172a;
@@ -23,6 +24,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg-primary: #05060a;
   --bg-secondary: #0a0b11;
   --text-primary: #f1f5f9;
@@ -44,8 +46,29 @@ body {
     ),
     var(--bg-primary);
   color: var(--text-primary);
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
   font-family: "Inter", sans-serif;
+  touch-action: manipulation;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-neon);
+  outline-offset: 2px;
 }
 
 .text-primary {
@@ -64,11 +87,10 @@ body {
   backdrop-filter: blur(12px) saturate(120%);
   border: 1px solid var(--glass-border);
   box-shadow: 0 8px 32px var(--shadow);
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .glass:hover {
-  box-shadow: 0 12px 48px var(--shadow);
   transform: translateY(-2px);
 }
 
@@ -131,19 +153,19 @@ body {
   background: linear-gradient(135deg, #00f7ff, #a855f7);
   color: #000;
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease;
   box-shadow: 0 4px 20px rgba(0, 247, 255, 0.2);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0, 247, 255, 0.3);
+  opacity: 0.95;
 }
 
 .btn-secondary {
   border: 1px solid var(--border-color);
   color: var(--text-primary);
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
 }
 
 .btn-secondary:hover {
@@ -160,7 +182,7 @@ nav {
 
 .nav-link {
   color: var(--text-secondary);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease;
   position: relative;
 }
 
@@ -196,7 +218,7 @@ nav {
   position: relative;
   padding: 16px 24px;
   border-bottom: 1px solid var(--border-color);
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.3s ease;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -204,7 +226,7 @@ nav {
 
 .mobile-nav-item:hover {
   background: var(--glass-bg);
-  padding-left: 32px;
+  transform: translateX(6px);
 }
 
 .mobile-nav-item::before {
@@ -230,7 +252,7 @@ nav {
   align-items: center;
   justify-content: center;
   color: var(--text-tertiary);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .mobile-nav-item:hover .mobile-nav-icon {
@@ -244,7 +266,7 @@ nav {
   gap: 12px;
   padding: 12px 24px;
   color: var(--text-secondary);
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
   border-radius: 8px;
   margin: 4px 16px;
 }
@@ -264,6 +286,7 @@ nav {
 .mobile-menu nav {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -285,7 +308,7 @@ nav {
   width: 20px;
   height: 16px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
 .hamburger span {
@@ -293,7 +316,7 @@ nav {
   height: 2px;
   width: 100%;
   background: var(--text-secondary);
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
   border-radius: 1px;
 }
 
@@ -326,7 +349,7 @@ html {
 .reveal-up {
   opacity: 0;
   transform: translateY(30px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-up.active {
@@ -399,6 +422,34 @@ html {
 /* Responsive improvements */
 @media (max-width: 768px) {
   .card-tilt:hover {
+    transform: none;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .slide-in,
+  .slide-out,
+  .fade-in,
+  .fade-out {
+    animation: none;
+  }
+
+  .glass:hover,
+  .card-tilt:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .mobile-nav-item:hover {
     transform: none;
   }
 }

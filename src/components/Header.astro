@@ -10,7 +10,7 @@
         AK
       </div>
       <div class="hidden sm:block">
-        <div class="text-sm font-semibold text-primary">winterx64</div>
+        <div class="text-sm font-semibold text-primary" translate="no">winterx64</div>
         <div class="text-[11px] text-tertiary">maker · dev · hardware</div>
       </div>
     </a>
@@ -31,15 +31,21 @@
       </a>
       <button
         id="themeToggle"
+        type="button"
+        aria-label="Toggle color theme"
         class="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
       >
-        <i id="themeIcon" class="fa-solid fa-moon text-sm text-secondary"></i>
+        <i id="themeIcon" class="fa-solid fa-moon text-sm text-secondary" aria-hidden="true"></i>
       </button>
       <button
         id="mobileBtn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
         class="md:hidden w-10 h-10 rounded-xl flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
       >
-        <div class="hamburger">
+        <div class="hamburger" aria-hidden="true">
           <span></span>
           <span></span>
           <span></span>
@@ -50,7 +56,13 @@
 </header>
 
 <!-- Enhanced Mobile Menu -->
-<div id="mobileMenu" class="fixed inset-0 z-50 hidden flex-col justify-end pointer-events-none">
+<div
+  id="mobileMenu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile navigation"
+  class="fixed inset-0 z-50 hidden flex-col justify-end pointer-events-none"
+>
   <div class="mobile-menu-backdrop absolute inset-0 pointer-events-auto"></div>
   <div class="mobile-menu relative w-full pointer-events-auto flex flex-col mt-auto bg-white/90 dark:bg-[#0a0b11]/90 backdrop-blur-2xl rounded-t-3xl border-t border-black/10 dark:border-white/10 shadow-[0_-10px_40px_rgba(0,0,0,0.1)] overflow-hidden max-h-[90vh]">
     <!-- Mobile Menu Header with Pull Indicator -->
@@ -64,10 +76,13 @@
           <img
             src="/assets/winter1x1.jpg"
             alt="winter_x64"
+            width="40"
+            height="40"
+            loading="lazy"
             class="w-10 h-10 rounded-full object-cover shadow-md"
           />
           <div>
-            <div class="text-sm font-semibold text-primary">winter_x64</div>
+            <div class="text-sm font-semibold text-primary" translate="no">winter_x64</div>
             <div class="text-[11px] text-tertiary">maker · dev · hardware</div>
           </div>
         </div>
@@ -100,26 +115,26 @@
         </div>
         <div class="grid grid-cols-2 gap-2">
           <a href="#home" class="mobile-nav-item">
-            <div class="mobile-nav-icon"><i class="fa-solid fa-home"></i></div>
+            <div class="mobile-nav-icon"><i class="fa-solid fa-home" aria-hidden="true"></i></div>
             <div class="font-medium text-primary text-sm mt-2">Home</div>
           </a>
           <a href="#about" class="mobile-nav-item">
-            <div class="mobile-nav-icon"><i class="fa-solid fa-user"></i></div>
+            <div class="mobile-nav-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></div>
             <div class="font-medium text-primary text-sm mt-2">About</div>
           </a>
           <a href="#projects" class="mobile-nav-item">
-            <div class="mobile-nav-icon"><i class="fa-solid fa-code"></i></div>
+            <div class="mobile-nav-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
             <div class="font-medium text-primary text-sm mt-2">Projects</div>
           </a>
           <a href="#experience" class="mobile-nav-item">
-            <div class="mobile-nav-icon"><i class="fa-solid fa-briefcase"></i></div>
+            <div class="mobile-nav-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></div>
             <div class="font-medium text-primary text-sm mt-2">Experience</div>
           </a>
         </div>
         <a href="#contact" class="mobile-nav-item !w-full flex-row items-center gap-4 mt-2">
-          <div class="mobile-nav-icon shrink-0"><i class="fa-solid fa-envelope"></i></div>
+          <div class="mobile-nav-icon shrink-0"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
           <div class="font-medium text-primary text-sm">Contact Me</div>
-          <i class="fa-solid fa-chevron-right ml-auto text-[10px] text-tertiary"></i>
+          <i class="fa-solid fa-chevron-right ml-auto text-[10px] text-tertiary" aria-hidden="true"></i>
         </a>
       </div>
 
@@ -131,22 +146,30 @@
           Quick Connect
         </div>
         <div class="flex gap-2">
-          <a href="mailto:winterx64.work@gmail.com" class="flex-1 py-3.5 rounded-2xl bg-black/5 dark:bg-white/5 flex justify-center items-center text-secondary hover:text-primary hover:bg-black/10 dark:hover:bg-white/10 transition-colors ring-1 ring-black/5 dark:ring-white/5">
-            <i class="fa-solid fa-envelope text-lg"></i>
+          <a
+            href="mailto:winterx64.work@gmail.com"
+            aria-label="Send email to winterx64"
+            class="flex-1 py-3.5 rounded-2xl bg-black/5 dark:bg-white/5 flex justify-center items-center text-secondary hover:text-primary hover:bg-black/10 dark:hover:bg-white/10 transition-colors ring-1 ring-black/5 dark:ring-white/5"
+          >
+            <i class="fa-solid fa-envelope text-lg" aria-hidden="true"></i>
           </a>
           <a
             href="https://github.com/winterx64"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
             class="flex-1 py-3.5 rounded-2xl bg-black/5 dark:bg-white/5 flex justify-center items-center text-secondary hover:text-primary hover:bg-black/10 dark:hover:bg-white/10 transition-colors ring-1 ring-black/5 dark:ring-white/5"
           >
-            <i class="fa-brands fa-github text-lg"></i>
+            <i class="fa-brands fa-github text-lg" aria-hidden="true"></i>
           </a>
           <a
             href="https://linkedin.com/in/winterx64"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
             class="flex-1 py-3.5 rounded-2xl bg-black/5 dark:bg-white/5 flex justify-center items-center text-secondary hover:text-primary hover:bg-black/10 dark:hover:bg-white/10 transition-colors ring-1 ring-black/5 dark:ring-white/5"
           >
-            <i class="fa-brands fa-linkedin text-lg"></i>
+            <i class="fa-brands fa-linkedin text-lg" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -170,13 +193,16 @@
 
     themeToggle.addEventListener("click", () => {
       const isDark = document.documentElement.classList.contains("dark");
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
 
       if (isDark) {
         document.documentElement.classList.remove("dark");
         localStorage.setItem("theme", "light");
+        themeMeta?.setAttribute("content", "#f8fafc");
       } else {
         document.documentElement.classList.add("dark");
         localStorage.setItem("theme", "dark");
+        themeMeta?.setAttribute("content", "#05060a");
       }
 
       updateThemeIcon();
@@ -194,6 +220,7 @@
     function openMobileMenu() {
       mobileMenu?.classList.remove("hidden");
       mobileMenu?.classList.add("flex");
+      mobileBtn?.setAttribute("aria-expanded", "true");
       hamburger?.classList.add("active");
       mobileMenuContent?.classList.add("slide-in");
       mobileMenuContent?.classList.remove("slide-out");
@@ -203,11 +230,14 @@
         backdrop.classList.remove('fade-out');
       }
       document.body.style.overflow = "hidden";
+      const firstLink = mobileMenu?.querySelector<HTMLElement>("a");
+      firstLink?.focus();
     }
 
-    function closeMobileMenu() {
+    function closeMobileMenu(restoreFocus = false) {
       mobileMenuContent?.classList.add("slide-out");
       mobileMenuContent?.classList.remove("slide-in");
+      mobileBtn?.setAttribute("aria-expanded", "false");
       hamburger?.classList.remove("active");
       const backdrop = document.querySelector('.mobile-menu-backdrop');
       if(backdrop) {
@@ -219,6 +249,9 @@
       setTimeout(() => {
         mobileMenu?.classList.remove("flex");
         mobileMenu?.classList.add("hidden");
+        if (restoreFocus) {
+          mobileBtn?.focus();
+        }
       }, 400);
     }
 
@@ -245,7 +278,7 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
-        closeMobileMenu();
+        closeMobileMenu(true);
       }
     });
 

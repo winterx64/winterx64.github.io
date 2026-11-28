@@ -89,6 +89,7 @@ const websiteSchema = {
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap"
       rel="stylesheet"
@@ -106,10 +107,15 @@ const websiteSchema = {
         const prefersDark = window.matchMedia(
           "(prefers-color-scheme: dark)",
         ).matches;
-        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+        const isDark = savedTheme === "dark" || (!savedTheme && prefersDark);
+        if (isDark) {
           document.documentElement.classList.add("dark");
         } else {
           document.documentElement.classList.remove("dark");
+        }
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute("content", isDark ? "#05060a" : "#f8fafc");
         }
       })();
     </script>
@@ -117,6 +123,12 @@ const websiteSchema = {
   <body
     class="antialiased relative min-h-screen selection:bg-neon/30 selection:text-white"
   >
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-neon focus:text-black focus:font-semibold"
+    >
+      Skip to main content
+    </a>
     <!-- Enhanced particles background -->
     <div id="particles" aria-hidden="true">
       <svg
@@ -138,72 +150,88 @@ const websiteSchema = {
     <slot />
 
     <script>
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
       // Add subtle parallax effect to hero background
-      window.addEventListener("scroll", () => {
-        const scrolled = window.scrollY;
-        const particles = document.getElementById("particles");
-        if (particles && scrolled < window.innerHeight) {
-          particles.style.transform = `translateY(${scrolled * 0.5}px)`;
-        }
-      });
+      if (!prefersReducedMotion) {
+        window.addEventListener(
+          "scroll",
+          () => {
+            const scrolled = window.scrollY;
+            const particles = document.getElementById("particles");
+            if (particles && scrolled < window.innerHeight) {
+              particles.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+          },
+          { passive: true },
+        );
+      }
 
       // Smooth reveal animation for elements
-      const observerOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px",
-      };
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-            // Optional: stop observing once revealed
-            // observer.unobserve(entry.target); 
-          }
+      if (prefersReducedMotion) {
+        document.querySelectorAll(".reveal-up").forEach((el) => {
+          el.classList.add("active");
         });
-      }, observerOptions);
+      } else {
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px",
+        };
 
-      // Observe all elements with reveal-up class
-      document.querySelectorAll(".reveal-up").forEach((el) => {
-        observer.observe(el);
-      });
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        }, observerOptions);
+
+        document.querySelectorAll(".reveal-up").forEach((el) => {
+          observer.observe(el);
+        });
+      }
 
       // Desktop card tilt & spotlight effect
       function initCardTilt() {
-        if (window.innerWidth > 768) {
-          document.querySelectorAll(".card-tilt").forEach((element) => {
-            const card = element as HTMLElement;
-            card.addEventListener("mousemove", (e: MouseEvent) => {
-              const rect = card.getBoundingClientRect();
-              
-              // Spotlight coordinates
-              const mouseX = e.clientX - rect.left;
-              const mouseY = e.clientY - rect.top;
-              card.style.setProperty('--mouse-x', `${mouseX}px`);
-              card.style.setProperty('--mouse-y', `${mouseY}px`);
+        if (prefersReducedMotion || window.innerWidth <= 768) return;
 
-              // Tilt calculations
-              const x = (mouseX) / rect.width - 0.5;
-              const y = (mouseY) / rect.height - 0.5;
+        document.querySelectorAll(".card-tilt").forEach((element) => {
+          const card = element as HTMLElement;
+          if (card.dataset.tiltInit === "true") return;
+          card.dataset.tiltInit = "true";
 
-              const rotateY = x * 8;
-              const rotateX = -y * 8;
+          card.addEventListener("mousemove", (e: MouseEvent) => {
+            const rect = card.getBoundingClientRect();
 
-              card.style.transform = `
-								perspective(1000px) 
-								translateZ(0) 
-								rotateX(${rotateX}deg) 
-								rotateY(${rotateY}deg)
-								translateY(-4px)
-							`;
-            });
+            // Spotlight coordinates
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            card.style.setProperty("--mouse-x", `${mouseX}px`);
+            card.style.setProperty("--mouse-y", `${mouseY}px`);
 
-            card.addEventListener("mouseleave", () => {
-              card.style.transform = "";
-              card.style.setProperty('--mouse-x', `-1000px`); // hide spotlight
-            });
+            // Tilt calculations
+            const x = mouseX / rect.width - 0.5;
+            const y = mouseY / rect.height - 0.5;
+
+            const rotateY = x * 8;
+            const rotateX = -y * 8;
+
+            card.style.transform = `
+              perspective(1000px)
+              translateZ(0)
+              rotateX(${rotateX}deg)
+              rotateY(${rotateY}deg)
+              translateY(-4px)
+            `;
           });
-        }
+
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+            card.style.setProperty("--mouse-x", `-1000px`);
+          });
+        });
       }
       initCardTilt();
 
