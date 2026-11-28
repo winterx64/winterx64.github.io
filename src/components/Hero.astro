@@ -1,20 +1,17 @@
 ---
 const marqueeItems = [
-  "C / C++",
-  "Python",
-  "ESP32",
-  "STM32",
-  "FreeRTOS",
-  "Raspberry Pi",
-  "Jetson",
-  "USMP",
-  "MQTT",
-  "FastAPI",
-  "AWS",
-  "Cloudflare",
-  "Next.js",
-  "Astro",
+  "MetaLoom",
+  "OHC Network",
+  "ESP32 · STM32",
+  "Raspberry Pi · Jetson",
+  "USMP · MQTT",
+  "FastAPI · Django",
+  "AWS · Cloudflare",
+  "Next.js · Astro",
 ];
+
+// Repeat within each group so a single group exceeds ultrawide viewports
+const marqueeLoopSet = [...marqueeItems, ...marqueeItems, ...marqueeItems];
 ---
 
 <section id="home" class="pt-10 pb-12 md:pt-14 md:pb-16">
@@ -60,15 +57,27 @@ const marqueeItems = [
   <!-- Infinite Marquee Strip -->
   <div class="mt-12 md:mt-16 border-y border-[var(--border-color)] py-4 overflow-hidden marquee-wrapper hero-enter hero-enter-delay-3">
     <div class="marquee-track">
-      {[...marqueeItems, ...marqueeItems].map((item, idx) => (
-        <span
-          aria-hidden={idx >= marqueeItems.length ? "true" : undefined}
-          translate="no"
-          class="px-5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] text-xs font-medium text-secondary whitespace-nowrap"
-        >
-          {item}
-        </span>
-      ))}
+      <div class="marquee-group">
+        {marqueeLoopSet.map((item, idx) => (
+          <span
+            aria-hidden={idx >= marqueeItems.length ? "true" : undefined}
+            translate="no"
+            class="px-5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] text-xs font-medium text-secondary whitespace-nowrap"
+          >
+            {item}
+          </span>
+        ))}
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        {marqueeLoopSet.map((item) => (
+          <span
+            translate="no"
+            class="px-5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] text-xs font-medium text-secondary whitespace-nowrap"
+          >
+            {item}
+          </span>
+        ))}
+      </div>
     </div>
   </div>
 </section>
