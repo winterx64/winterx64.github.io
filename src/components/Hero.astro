@@ -18,7 +18,9 @@ const marqueeLoopSet = [...marqueeItems, ...marqueeItems, ...marqueeItems];
   <div class="max-w-5xl mx-auto px-6 md:px-8 lg:px-0">
     <!-- Top-right Portrait -->
     <div class="flex justify-end mb-10 md:mb-14 hero-enter">
-      <div class="w-40 h-44 md:w-52 md:h-56 rounded-2xl overflow-hidden border border-[var(--border-color)] bg-[var(--bg-surface)]">
+      <div
+        class="w-40 h-44 md:w-52 md:h-56 rounded-2xl overflow-hidden border border-[var(--border-color)] bg-[var(--bg-surface)]"
+      >
         <img
           src="/assets/winter1x1.jpg"
           alt="Akhil B Xavier (winterx64)"
@@ -43,7 +45,9 @@ const marqueeLoopSet = [...marqueeItems, ...marqueeItems, ...marqueeItems];
         </p>
       </div>
 
-      <div class="max-w-[290px] space-y-2 md:text-right hero-enter hero-enter-delay-2">
+      <div
+        class="max-w-[290px] space-y-2 md:text-right hero-enter hero-enter-delay-2"
+      >
         <p class="text-sm font-medium text-primary">Akhil B Xavier</p>
         <p class="text-xs text-tertiary leading-relaxed">
           I design and build connected systems that bridge hardware and
@@ -55,28 +59,35 @@ const marqueeLoopSet = [...marqueeItems, ...marqueeItems, ...marqueeItems];
   </div>
 
   <!-- Infinite Marquee Strip -->
-  <div id="heroMarquee" class="mt-12 md:mt-16 border-y border-[var(--border-color)] py-4 overflow-hidden marquee-wrapper hero-enter hero-enter-delay-3 relative">
+  <div
+    id="heroMarquee"
+    class="mt-12 md:mt-16 border-y border-[var(--border-color)] py-4 overflow-hidden marquee-wrapper hero-enter hero-enter-delay-3 relative"
+  >
     <div class="marquee-track">
       <div class="marquee-group">
-        {marqueeLoopSet.map((item, idx) => (
-          <span
-            aria-hidden={idx >= marqueeItems.length ? "true" : undefined}
-            translate="no"
-            class="px-5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] text-xs font-medium text-secondary whitespace-nowrap"
-          >
-            {item}
-          </span>
-        ))}
+        {
+          marqueeLoopSet.map((item, idx) => (
+            <span
+              aria-hidden={idx >= marqueeItems.length ? "true" : undefined}
+              translate="no"
+              class="px-5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] text-xs font-medium text-secondary whitespace-nowrap"
+            >
+              {item}
+            </span>
+          ))
+        }
       </div>
       <div class="marquee-group" aria-hidden="true">
-        {marqueeLoopSet.map((item) => (
-          <span
-            translate="no"
-            class="px-5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] text-xs font-medium text-secondary whitespace-nowrap"
-          >
-            {item}
-          </span>
-        ))}
+        {
+          marqueeLoopSet.map((item) => (
+            <span
+              translate="no"
+              class="px-5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-color)] text-xs font-medium text-secondary whitespace-nowrap"
+            >
+              {item}
+            </span>
+          ))
+        }
       </div>
     </div>
     <button

@@ -48,11 +48,16 @@ const pipelineStages = [
 ];
 ---
 
-<section id="about" class="max-w-5xl mx-auto px-6 md:px-8 lg:px-0 py-16 md:py-24">
+<section
+  id="about"
+  class="max-w-5xl mx-auto px-6 md:px-8 lg:px-0 py-16 md:py-24"
+>
   <div class="mb-10 motion-reveal">
     <span class="section-pill mb-4">Architecture</span>
     <div class="grid md:grid-cols-12 gap-6 items-end">
-      <h2 class="md:col-span-7 text-2xl md:text-3xl font-medium tracking-tight text-primary leading-snug">
+      <h2
+        class="md:col-span-7 text-2xl md:text-3xl font-medium tracking-tight text-primary leading-snug"
+      >
         End-to-end systems from physical sensors to user-facing products.
       </h2>
       <p class="md:col-span-5 text-xs md:text-sm text-tertiary leading-relaxed">
@@ -65,46 +70,55 @@ const pipelineStages = [
   <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
     <!-- Left: Interactive 5-Stage Pipeline Explorer -->
     <div id="pipelineExplorer" class="md:col-span-7 space-y-2 motion-reveal">
-      {pipelineStages.map((stage, idx) => (
-        <button
-          type="button"
-          data-stage-index={idx}
-          aria-pressed={idx === 0 ? "true" : "false"}
-          class:list={[
-            "pipeline-step w-full text-left p-4 rounded-xl border transition-[background-color,border-color] duration-200 flex items-start justify-between gap-4",
-            idx === 0
-              ? "bg-[var(--bg-surface)] border-[var(--text-tertiary)]"
-              : "bg-transparent border-[var(--border-color)] hover:bg-[var(--bg-surface)]",
-          ]}
-        >
-          <div class="flex items-start gap-3.5">
-            <span class="font-monoHead text-xs text-tertiary pt-0.5 tabular-nums">
-              {stage.num}
-            </span>
-            <div>
-              <div class="text-sm font-semibold text-primary">
-                {stage.title}
-              </div>
-              <div class="text-xs text-tertiary mt-0.5">{stage.sub}</div>
-            </div>
-          </div>
-
-          <span
+      {
+        pipelineStages.map((stage, idx) => (
+          <button
+            type="button"
+            data-stage-index={idx}
+            aria-pressed={idx === 0 ? "true" : "false"}
             class:list={[
-              "pipeline-indicator w-2 h-2 rounded-full mt-1.5 shrink-0 transition-colors",
-              idx === 0 ? "bg-[var(--accent)]" : "bg-[var(--border-color)]",
+              "pipeline-step w-full text-left p-4 rounded-xl border transition-[background-color,border-color] duration-200 flex items-start justify-between gap-4",
+              idx === 0
+                ? "bg-[var(--bg-surface)] border-[var(--text-tertiary)]"
+                : "bg-transparent border-[var(--border-color)] hover:bg-[var(--bg-surface)]",
             ]}
-          />
-        </button>
-      ))}
+          >
+            <div class="flex items-start gap-3.5">
+              <span class="font-monoHead text-xs text-tertiary pt-0.5 tabular-nums">
+                {stage.num}
+              </span>
+              <div>
+                <div class="text-sm font-semibold text-primary">
+                  {stage.title}
+                </div>
+                <div class="text-xs text-tertiary mt-0.5">{stage.sub}</div>
+              </div>
+            </div>
+
+            <span
+              class:list={[
+                "pipeline-indicator w-2 h-2 rounded-full mt-1.5 shrink-0 transition-colors",
+                idx === 0 ? "bg-[var(--accent)]" : "bg-[var(--border-color)]",
+              ]}
+            />
+          </button>
+        ))
+      }
     </div>
 
     <!-- Right: Active Stage Inspector + Metrics -->
     <div class="md:col-span-5 space-y-8 motion-reveal">
-      <div id="stageInspector" aria-live="off" class="p-6 rounded-2xl surface min-h-[210px] flex flex-col justify-between">
+      <div
+        id="stageInspector"
+        aria-live="off"
+        class="p-6 rounded-2xl surface min-h-[210px] flex flex-col justify-between"
+      >
         <div>
           <div class="flex items-center justify-between mb-3">
-            <span id="stageNum" class="font-monoHead text-xs text-tertiary tabular-nums">
+            <span
+              id="stageNum"
+              class="font-monoHead text-xs text-tertiary tabular-nums"
+            >
               LAYER 01
             </span>
             <button
@@ -120,20 +134,28 @@ const pipelineStages = [
           <h3 id="stageTitle" class="text-lg font-semibold text-primary">
             {pipelineStages[0].title}
           </h3>
-          <p id="stageDetail" class="text-xs text-secondary leading-relaxed mt-2">
+          <p
+            id="stageDetail"
+            class="text-xs text-secondary leading-relaxed mt-2"
+          >
             {pipelineStages[0].detail}
           </p>
         </div>
 
-        <div id="stageStack" class="flex flex-wrap gap-1.5 pt-5 mt-5 border-t border-[var(--border-color)]">
-          {pipelineStages[0].stack.map((tech) => (
-            <span
-              translate="no"
-              class="px-2.5 py-1 rounded-md bg-[var(--bg-subtle)] text-secondary text-xs font-medium"
-            >
-              {tech}
-            </span>
-          ))}
+        <div
+          id="stageStack"
+          class="flex flex-wrap gap-1.5 pt-5 mt-5 border-t border-[var(--border-color)]"
+        >
+          {
+            pipelineStages[0].stack.map((tech) => (
+              <span
+                translate="no"
+                class="px-2.5 py-1 rounded-md bg-[var(--bg-subtle)] text-secondary text-xs font-medium"
+              >
+                {tech}
+              </span>
+            ))
+          }
         </div>
       </div>
 
