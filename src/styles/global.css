@@ -309,18 +309,39 @@ button:focus-visible {
 
 /* Navigation */
 header nav {
-  background-color: color-mix(in srgb, var(--bg-primary) 90%, transparent);
+  background-color: color-mix(in srgb, var(--bg-primary) 92%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-color);
 }
 
 .nav-link {
+  position: relative;
+  padding: 0.25rem 0;
   color: var(--text-secondary);
   transition: color 0.2s ease;
 }
 
-.nav-link:hover {
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--text-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
   color: var(--text-primary);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
 }
 
 /* Mobile menu */

@@ -1,63 +1,62 @@
 <!-- NAVBAR -->
 <header class="fixed top-0 left-0 right-0 z-30">
-  <nav class="w-full">
+  <nav class="w-full" aria-label="Primary navigation">
     <div
       class="max-w-5xl mx-auto flex items-center justify-between px-6 md:px-8 lg:px-0 py-3.5"
     >
-      <a href="#home" class="flex items-center gap-2.5">
+      <a href="#home" class="flex items-baseline gap-2.5">
         <span
-          class="w-7 h-7 rounded-md flex items-center justify-center bg-[var(--accent)] text-[var(--accent-ink)] font-monoHead text-xs font-bold"
-        >
-          W
-        </span>
-        <span
-          class="text-sm font-semibold text-primary tracking-tight"
+          class="text-[15px] font-semibold text-primary tracking-tight"
           translate="no"
         >
           winterx64
         </span>
+        <span class="hidden sm:inline text-xs text-tertiary">
+          / Akhil B Xavier
+        </span>
       </a>
 
-      <div class="hidden md:flex items-center gap-7">
-        <a href="#about" class="nav-link text-xs font-medium">About</a>
-        <a href="#skills" class="nav-link text-xs font-medium">Capabilities</a>
-        <a href="#experience" class="nav-link text-xs font-medium">Experience</a
-        >
-        <a href="#projects" class="nav-link text-xs font-medium">Projects</a>
-      </div>
+      <div class="flex items-center gap-6">
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#about" class="nav-link text-xs font-medium">About</a>
+          <a href="#skills" class="nav-link text-xs font-medium">Capabilities</a>
+          <a href="#projects" class="nav-link text-xs font-medium">Projects</a>
+          <a href="#experience" class="nav-link text-xs font-medium">Experience</a>
+        </div>
 
-      <div class="flex items-center gap-2">
-        <a
-          href="#contact"
-          class="hidden sm:inline-flex items-center px-4 py-1.5 rounded-full text-xs btn-secondary"
-        >
-          Contact Me
-        </a>
-        <button
-          id="themeToggle"
-          type="button"
-          aria-label="Toggle color theme"
-          class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--bg-subtle)] transition-colors"
-        >
-          <i
-            id="themeIcon"
-            class="fa-solid fa-moon text-xs text-secondary"
-            aria-hidden="true"></i>
-        </button>
-        <button
-          id="mobileBtn"
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="mobileMenu"
-          class="md:hidden w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--bg-subtle)] transition-colors"
-        >
-          <div class="hamburger" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-        </button>
+        <div class="flex items-center gap-2">
+          <a
+            href="#contact"
+            class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-color)] bg-[var(--bg-surface)] text-primary hover:bg-[var(--bg-subtle)] hover:border-[var(--text-tertiary)] transition-colors"
+          >
+            Contact
+          </a>
+          <button
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle color theme"
+            class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--bg-subtle)] transition-colors"
+          >
+            <i
+              id="themeIcon"
+              class="fa-solid fa-moon text-xs text-secondary"
+              aria-hidden="true"></i>
+          </button>
+          <button
+            id="mobileBtn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            class="md:hidden w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--bg-subtle)] transition-colors"
+          >
+            <div class="hamburger" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+        </div>
       </div>
     </div>
   </nav>
@@ -293,4 +292,31 @@
       }
     });
   });
+
+  // Highlight active section in masthead
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("header nav .nav-link"));
+  const trackedSections = ["home", "about", "skills", "projects", "experience", "contact"]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (navLinks.length > 0 && trackedSections.length > 0) {
+    const setActiveNav = (id: string) => {
+      navLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+      });
+    };
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveNav(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
+    );
+
+    trackedSections.forEach((section) => sectionObserver.observe(section));
+  }
 </script>
