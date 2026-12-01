@@ -8,7 +8,7 @@ interface Props {
 }
 
 const {
-  title = "winterx64 — Edge Systems Engineer",
+  title = "Akhil B Xavier (winterx64) — Edge Systems Engineer",
   description = "Akhil B Xavier (winterx64) — Edge Systems Engineer. Embedded Systems, Edge Computing, and Hardware-to-Cloud Engineering.",
   image = "/assets/akhil-portrait.jpg",
 } = Astro.props;
@@ -25,6 +25,24 @@ const personSchema = {
   "image": new URL("/assets/akhil-portrait.jpg", Astro.site ?? "https://winterx64.github.io").toString(),
   "jobTitle": "Edge Systems Engineer",
   "description": description,
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kochi",
+    "addressCountry": "IN"
+  },
+  "knowsAbout": [
+    "Embedded Systems",
+    "Edge Computing",
+    "ESP32",
+    "STM32",
+    "Raspberry Pi",
+    "NVIDIA Jetson",
+    "MQTT",
+    "USMP Protocol",
+    "FastAPI",
+    "Django",
+    "Astro"
+  ],
   "sameAs": [
     "https://github.com/winterx64",
     "https://linkedin.com/in/winterx64"
