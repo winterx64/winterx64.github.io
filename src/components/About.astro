@@ -277,11 +277,11 @@ const pipelineStages = [
           selectStage((activeIdx + 1) % pipelineStages.length);
         }
       }, 3200);
-      window.addEventListener(
-        "pagehide",
-        () => window.clearInterval(cycleTimer),
-        { once: true },
-      );
+      window.addEventListener("pagehide", (event) => {
+        if (!event.persisted) {
+          window.clearInterval(cycleTimer);
+        }
+      });
     }
   }
 </script>
