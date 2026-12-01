@@ -14,7 +14,6 @@
   --bg-band: #f5f5f5;
   --bg-surface: #f7f7f7;
   --bg-subtle: #ededed;
-  --bg-dark: #111111;
   --text-primary: #111111;
   --text-secondary: #4a4a4a;
   --text-tertiary: #737373;
@@ -30,7 +29,6 @@
   --bg-band: #141417;
   --bg-surface: #18181b;
   --bg-subtle: #232328;
-  --bg-dark: #09090b;
   --text-primary: #f4f4f5;
   --text-secondary: #a1a1aa;
   --text-tertiary: #71717a;
@@ -48,7 +46,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   transition: background-color 0.2s ease, color 0.2s ease;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   touch-action: manipulation;
   overflow-x: hidden;
 }
@@ -99,12 +97,6 @@ button:focus-visible {
   background-color: #111111;
   color: #ffffff;
   border: 1px solid #222222;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
-}
-
-.surface-dark.surface-interactive:hover {
-  border-color: #404040;
-  transform: translateY(-2px);
 }
 
 /* Pill tag */
@@ -237,73 +229,16 @@ button:focus-visible {
   }
 }
 
-/* SVG signal trace & orbital motion graphics */
-.trace-flow {
-  stroke-dasharray: 8 10;
-  animation: traceFlow 2.4s linear infinite;
-}
-
-.trace-flow-reverse {
-  stroke-dasharray: 6 12;
-  animation: traceFlowReverse 3s linear infinite;
-}
-
+/* SVG orbital motion graphic */
 .orbit-spin {
   transform-box: fill-box;
   transform-origin: center;
   animation: orbitSpin 18s linear infinite;
 }
 
-.orbit-spin-slow {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: orbitSpin 28s linear infinite reverse;
-}
-
-.pulse-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulseRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.motion-paused .trace-flow,
-.motion-paused .trace-flow-reverse,
-.motion-paused .orbit-spin,
-.motion-paused .orbit-spin-slow,
-.motion-paused .pulse-ring {
-  animation-play-state: paused;
-}
-
-@keyframes traceFlow {
-  to {
-    stroke-dashoffset: -36;
-  }
-}
-
-@keyframes traceFlowReverse {
-  to {
-    stroke-dashoffset: 36;
-  }
-}
-
 @keyframes orbitSpin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.85);
-    opacity: 0.75;
-  }
-  70% {
-    transform: scale(1.7);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.7);
-    opacity: 0;
   }
 }
 
@@ -384,7 +319,6 @@ header nav {
 
 .mobile-menu-header {
   border-bottom: 1px solid var(--border-color);
-  padding: 24px;
   flex-shrink: 0;
 }
 
@@ -496,16 +430,11 @@ header nav {
   }
 
   .marquee-track,
-  .trace-flow,
-  .trace-flow-reverse,
-  .orbit-spin,
-  .orbit-spin-slow,
-  .pulse-ring {
+  .orbit-spin {
     animation: none;
   }
 
-  .surface-interactive:hover,
-  .surface-dark:hover {
+  .surface-interactive:hover {
     transform: none;
   }
 

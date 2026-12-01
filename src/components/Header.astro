@@ -109,6 +109,12 @@
           </div>
           <span class="font-medium text-primary text-sm">About</span>
         </a>
+        <a href="#skills" class="mobile-nav-item">
+          <div class="mobile-nav-icon">
+            <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+          </div>
+          <span class="font-medium text-primary text-sm">Capabilities</span>
+        </a>
         <a href="#projects" class="mobile-nav-item">
           <div class="mobile-nav-icon">
             <i class="fa-solid fa-code" aria-hidden="true"></i>
@@ -121,13 +127,13 @@
           </div>
           <span class="font-medium text-primary text-sm">Experience</span>
         </a>
+        <a href="#contact" class="mobile-nav-item">
+          <div class="mobile-nav-icon">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </div>
+          <span class="font-medium text-primary text-sm">Contact</span>
+        </a>
       </div>
-      <a href="#contact" class="mobile-nav-item w-full">
-        <div class="mobile-nav-icon shrink-0">
-          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-        </div>
-        <span class="font-medium text-primary text-sm">Contact</span>
-      </a>
 
       <div class="pt-4 mt-2 border-t border-[var(--border-color)] flex gap-2">
         <a
@@ -263,7 +269,7 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 768 && !mobileMenu.classList.contains("hidden")) {
+      if (window.innerWidth >= 768 && !mobileMenu.classList.contains("hidden")) {
         closeMobileMenu();
       }
     });

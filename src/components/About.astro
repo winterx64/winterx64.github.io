@@ -272,11 +272,16 @@ const pipelineStages = [
     if (prefersReducedMotion) {
       setPaused(true);
     } else {
-      setInterval(() => {
+      const cycleTimer = window.setInterval(() => {
         if (!isPaused) {
           selectStage((activeIdx + 1) % pipelineStages.length);
         }
       }, 3200);
+      window.addEventListener(
+        "pagehide",
+        () => window.clearInterval(cycleTimer),
+        { once: true },
+      );
     }
   }
 </script>
