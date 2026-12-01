@@ -1,4 +1,6 @@
 ---
+import Icon from "./Icon.astro";
+
 const marqueeItems = [
   "MetaLoom",
   "OHC Network",
@@ -58,7 +60,7 @@ const marqueeLoopSet = [...marqueeItems, ...marqueeItems, ...marqueeItems];
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs btn-secondary"
             >
-              <i class="fa-brands fa-github text-sm" aria-hidden="true"></i>
+              <Icon name="github" class="w-3.5 h-3.5" />
               <span>GitHub</span>
             </a>
           </div>

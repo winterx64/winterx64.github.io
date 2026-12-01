@@ -1,3 +1,7 @@
+---
+import Icon from "./Icon.astro";
+---
+
 <!-- NAVBAR -->
 <header class="fixed top-0 left-0 right-0 z-30">
   <nav class="w-full" aria-label="Primary navigation">
@@ -35,12 +39,10 @@
             id="themeToggle"
             type="button"
             aria-label="Toggle color theme"
-            class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--bg-subtle)] transition-colors"
+            class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--bg-subtle)] transition-colors text-secondary"
           >
-            <i
-              id="themeIcon"
-              class="fa-solid fa-moon text-xs text-secondary"
-              aria-hidden="true"></i>
+            <Icon id="themeIconMoon" name="moon" class="w-3.5 h-3.5" />
+            <Icon id="themeIconSun" name="sun" class="w-3.5 h-3.5 hidden" />
           </button>
           <button
             id="mobileBtn"
@@ -100,37 +102,37 @@
       <div class="grid grid-cols-2 gap-2">
         <a href="#home" class="mobile-nav-item">
           <div class="mobile-nav-icon">
-            <i class="fa-solid fa-home" aria-hidden="true"></i>
+            <Icon name="home" class="w-4 h-4" />
           </div>
           <span class="font-medium text-primary text-sm">Home</span>
         </a>
         <a href="#about" class="mobile-nav-item">
           <div class="mobile-nav-icon">
-            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <Icon name="user" class="w-4 h-4" />
           </div>
           <span class="font-medium text-primary text-sm">About</span>
         </a>
         <a href="#skills" class="mobile-nav-item">
           <div class="mobile-nav-icon">
-            <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+            <Icon name="microchip" class="w-4 h-4" />
           </div>
           <span class="font-medium text-primary text-sm">Capabilities</span>
         </a>
         <a href="#projects" class="mobile-nav-item">
           <div class="mobile-nav-icon">
-            <i class="fa-solid fa-code" aria-hidden="true"></i>
+            <Icon name="code" class="w-4 h-4" />
           </div>
           <span class="font-medium text-primary text-sm">Projects</span>
         </a>
         <a href="#experience" class="mobile-nav-item">
           <div class="mobile-nav-icon">
-            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+            <Icon name="briefcase" class="w-4 h-4" />
           </div>
           <span class="font-medium text-primary text-sm">Experience</span>
         </a>
         <a href="#contact" class="mobile-nav-item">
           <div class="mobile-nav-icon">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <Icon name="envelope" class="w-4 h-4" />
           </div>
           <span class="font-medium text-primary text-sm">Contact</span>
         </a>
@@ -142,7 +144,7 @@
           aria-label="Send email to winterx64"
           class="flex-1 py-3 rounded-lg surface surface-interactive flex justify-center items-center text-secondary hover:text-primary"
         >
-          <i class="fa-solid fa-envelope text-base" aria-hidden="true"></i>
+          <Icon name="envelope" class="w-4 h-4" />
         </a>
         <a
           href="https://github.com/winterx64"
@@ -151,7 +153,7 @@
           aria-label="GitHub profile"
           class="flex-1 py-3 rounded-lg surface surface-interactive flex justify-center items-center text-secondary hover:text-primary"
         >
-          <i class="fa-brands fa-github text-base" aria-hidden="true"></i>
+          <Icon name="github" class="w-4 h-4" />
         </a>
         <a
           href="https://linkedin.com/in/winterx64"
@@ -160,7 +162,7 @@
           aria-label="LinkedIn profile"
           class="flex-1 py-3 rounded-lg surface surface-interactive flex justify-center items-center text-secondary hover:text-primary"
         >
-          <i class="fa-brands fa-linkedin text-base" aria-hidden="true"></i>
+          <Icon name="linkedin" class="w-4 h-4" />
         </a>
       </div>
     </nav>
@@ -169,10 +171,11 @@
 
 <script>
   function updateThemeIcon() {
-    const themeIcon = document.getElementById("themeIcon");
-    if (!themeIcon) return;
+    const moon = document.getElementById("themeIconMoon");
+    const sun = document.getElementById("themeIconSun");
     const isDark = document.documentElement.classList.contains("dark");
-    themeIcon.className = `fa-solid fa-${isDark ? "sun" : "moon"} text-xs text-secondary`;
+    moon?.classList.toggle("hidden", isDark);
+    sun?.classList.toggle("hidden", !isDark);
   }
 
   const themeToggle = document.getElementById("themeToggle");
